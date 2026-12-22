@@ -1,0 +1,46 @@
+name: ahmed_alsaati_accounting
+description: تطبيق أحمد الساعاتي لتوزيع الرواتب والمحاسبة (آيفون وأندرويد) - الخزنة والداخل والخارج والرواتب مع كوكل درايف وإشعار 8 مساءً.
+publish_to: "none"
+version: 2.2.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+  intl: ^0.19.0
+  google_fonts: ^6.2.1
+  google_sign_in: ^6.2.1
+  googleapis: ^13.2.0
+  http: ^1.2.2
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  flutter_local_notifications: ^17.2.3
+  timezone: ^0.9.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/icon-512.png"
+  adaptive_icon_background: "#072F22"
+  adaptive_icon_foreground: "assets/icons/icon-maskable-512.png"
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/

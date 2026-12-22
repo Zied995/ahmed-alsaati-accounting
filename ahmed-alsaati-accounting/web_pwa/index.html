@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B3D2E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="أحمد الساعاتي" />
+  <meta name="description" content="أحمد الساعاتي لتوزيع الرواتب - تطبيق محاسبة عصري للخزنة والداخل والخارج وتسليم الرواتب بالدولار والدينار العراقي مع واتساب وكوكل درايف" />
+  <title>أحمد الساعاتي لتوزيع الرواتب | تطبيق المحاسبة</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Official Top Masthead (مناشيت) -->
+    <header class="top-masthead">
+      <div class="masthead-inner">
+        <div class="brand-group">
+          <img src="icons/icon-192.png" alt="شعار أحمد الساعاتي" class="brand-logo" />
+          <div class="brand-titles">
+            <div class="brand-name">
+              <span>أحمد الساعاتي</span>
+              <span class="brand-badge">محاسبة</span>
+            </div>
+            <div class="brand-subtitle">أحمد الساعاتي لتوزيع الرواتب</div>
+          </div>
+        </div>
+        <div class="masthead-actions">
+          <button class="icon-btn sync-dot" id="btnHeaderDrive" title="النسخ الاحتياطي كوكل درايف" aria-label="كوكل درايف">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnThemeToggle" title="الوضع الليلي / النهاري" aria-label="تبديل المظهر">
+            <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- PWA Install Banner -->
+      <div class="install-banner no-print" id="installBanner">
+        <div>
+          <strong>تثبيت التطبيق على جهازك</strong><br />
+          <span style="opacity:0.86">احفظ التطبيق على الآيفون أو الأندرويد للعمل بدون إنترنت</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-gold btn-sm" id="btnInstallApp">تثبيت</button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#fff;" id="btnDismissInstall">إغلاق</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD (الرئيسية) -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="letterhead-banner">
+          <div class="letterhead-banner-text">
+            <span class="letterhead-kicker">مناشيت رسمية • كشف مالي يومي</span>
+            <span class="letterhead-title" id="homeBannerTitle">أحمد الساعاتي لتوزيع الرواتب</span>
+          </div>
+          <div class="live-clock">
+            <strong id="liveTime" class="tabular">--:--:--</strong>
+            <span id="liveDate">--/--/----</span>
+          </div>
+        </div>
+
+        <!-- Dual Currency Vault Balance Cards (رصيدي في الخزنة) -->
+        <div class="balances-grid">
+          <article class="balance-card usd">
+            <div class="balance-card-top">
+              <div class="currency-label">
+                <span>رصيدي بالخزنة • دولار أمريكي</span>
+              </div>
+              <div class="balance-card-actions">
+                <button type="button" class="vault-edit-btn" data-open-vault="USD">تعديل رصيدي</button>
+                <span class="currency-pill">USD $</span>
+              </div>
+            </div>
+            <div class="balance-value" id="usdBalance"><span class="tabular">0.00</span><span class="unit">$</span></div>
+            <div class="balance-subgrid">
+              <div class="balance-stat">
+                <div class="balance-stat-label"><span class="dot in"></span><span>إجمالي الداخل</span></div>
+                <div class="balance-stat-val"><span class="tabular" id="usdIn">0.00</span> $</div>
+              </div>
+              <div class="balance-stat">
+                <div class="balance-stat-label"><span class="dot out"></span><span>إجمالي الخارج + رواتب</span></div>
+                <div class="balance-stat-val"><span class="tabular" id="usdOut">0.00</span> $</div>
+              </div>
+            </div>
+            <div class="vault-meta-strip">
+              <span>رصيد الخزنة الأساسي المضاف:</span>
+              <strong class="tabular" id="usdVaultBase">$0.00</strong>
+            </div>
+          </article>
+
+          <article class="balance-card iqd">
+            <div class="balance-card-top">
+              <div class="currency-label">
+                <span>رصيدي بالخزنة • دينار عراقي</span>
+              </div>
+              <div class="balance-card-actions">
+                <button type="button" class="vault-edit-btn" data-open-vault="IQD">تعديل رصيدي</button>
+                <span class="currency-pill">IQD د.ع</span>
+              </div>
+            </div>
+            <div class="balance-value" id="iqdBalance"><span class="tabular">0</span><span class="unit">د.ع</span></div>
+            <div class="balance-subgrid">
+              <div class="balance-stat">
+                <div class="balance-stat-label"><span class="dot in"></span><span>إجمالي الداخل</span></div>
+                <div class="balance-stat-val"><span class="tabular" id="iqdIn">0</span> د.ع</div>
+              </div>
+              <div class="balance-stat">
+                <div class="balance-stat-label"><span class="dot out"></span><span>إجمالي الخارج + رواتب</span></div>
+                <div class="balance-stat-val"><span class="tabular" id="iqdOut">0</span> د.ع</div>
+              </div>
+            </div>
+            <div class="vault-meta-strip">
+              <span>رصيد الخزنة الأساسي المضاف:</span>
+              <strong class="tabular" id="iqdVaultBase">0 د.ع</strong>
+            </div>
+          </article>
+        </div>
+
+        <!-- Quick Actions: Inside / Outside -->
+        <div class="quick-actions">
+          <button class="quick-btn in" data-open-tx="in" data-currency="USD">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+            <span>داخل ($)</span>
+          </button>
+          <button class="quick-btn out" data-open-tx="out" data-currency="USD">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14m6-6-6 6-6-6"/></svg>
+            <span>خارج ($)</span>
+          </button>
+          <button class="quick-btn in" data-open-tx="in" data-currency="IQD">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+            <span>داخل (د.ع)</span>
+          </button>
+          <button class="quick-btn out" data-open-tx="out" data-currency="IQD">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14m6-6-6 6-6-6"/></svg>
+            <span>خارج (د.ع)</span>
+          </button>
+        </div>
+
+        <!-- Secondary Quick Actions: Vault & Standalone Salaries -->
+        <div class="quick-actions-secondary">
+          <button class="quick-btn vault" id="btnOpenVaultModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M3 9h2m14 0h2"/></svg>
+            <span>تحديد رصيدي بالخزنة</span>
+          </button>
+          <button class="quick-btn salary" id="btnQuickSalary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6m3-3v6"/></svg>
+            <span>تسليم راتب جديد</span>
+          </button>
+        </div>
+
+        <!-- Flow Ratio Analytics -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:10px;">
+            <h3 class="section-title">مؤشر حركة الداخل والخارج</h3>
+            <span id="txCountBadge" class="tx-cat-badge">0 حركة</span>
+          </div>
+          <div class="flow-bars">
+            <div>
+              <div class="flow-item-head">
+                <span>الدولار الأمريكي ($)</span>
+                <span class="tabular" id="usdRatioText">0% / 0%</span>
+              </div>
+              <div class="flow-track">
+                <div class="flow-fill-in" id="usdBarIn" style="width:50%"></div>
+                <div class="flow-fill-out" id="usdBarOut" style="width:50%"></div>
+              </div>
+              <div class="flow-legend">
+                <span style="color:var(--in-color)">داخل</span>
+                <span style="color:var(--out-color)">خارج ورواتب</span>
+              </div>
+            </div>
+            <div>
+              <div class="flow-item-head">
+                <span>الدينار العراقي (د.ع)</span>
+                <span class="tabular" id="iqdRatioText">0% / 0%</span>
+              </div>
+              <div class="flow-track">
+                <div class="flow-fill-in" id="iqdBarIn" style="width:50%"></div>
+                <div class="flow-fill-out" id="iqdBarOut" style="width:50%"></div>
+              </div>
+              <div class="flow-legend">
+                <span style="color:var(--in-color)">داخل</span>
+                <span style="color:var(--out-color)">خارج ورواتب</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent General Transactions -->
+        <div class="card">
+          <div class="section-header">
+            <h3 class="section-title">أحدث الحركات (داخل وخارج)</h3>
+            <button class="link-btn" id="btnViewAllLedger">عرض الكل ←</button>
+          </div>
+          <div class="tx-list" id="recentTxList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STANDALONE SALARIES (تسليم الرواتب) -->
+      <section class="tab-panel" id="tab-salaries">
+        <div class="salary-hero">
+          <div class="salary-hero-top">
+            <div>
+              <h2>قسم تسليم الرواتب المستقل</h2>
+              <p>أحمد الساعاتي لتوزيع الرواتب • يُخصم المسلَّم تلقائياً من الخزنة</p>
+            </div>
+            <button class="btn btn-gold btn-sm" id="btnAddSalary">+ تسليم راتب</button>
+          </div>
+          <div class="salary-totals-grid">
+            <div class="salary-total-box">
+              <span>الرواتب المسلّمة ($)</span>
+              <strong class="tabular" id="salUsdDelivered">$0.00</strong>
+            </div>
+            <div class="salary-total-box">
+              <span>الرواتب المسلّمة (د.ع)</span>
+              <strong class="tabular" id="salIqdDelivered">0 د.ع</strong>
+            </div>
+            <div class="salary-total-box">
+              <span>رواتب قيد الانتظار ($)</span>
+              <strong class="tabular" id="salUsdPending">$0.00</strong>
+            </div>
+            <div class="salary-total-box">
+              <span>رواتب قيد الانتظار (د.ع)</span>
+              <strong class="tabular" id="salIqdPending">0 د.ع</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="filters-bar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="salarySearchInput" placeholder="ابحث بالمبلغ، رقم السند أو الشهر..." />
+          </div>
+          <div class="field-row-2">
+            <div class="chips-row" id="salaryStatusFilterRow" style="align-items:center;">
+              <button class="chip active" data-sal-status="all">الكل</button>
+              <button class="chip" data-sal-status="delivered">تم التسليم</button>
+              <button class="chip" data-sal-status="pending">انتظار</button>
+            </div>
+            <input type="month" id="salaryMonthFilter" class="input" style="padding:7px 10px; font-size:0.84rem;" />
+          </div>
+        </div>
+
+        <div class="tx-list" id="salariesList"></div>
+      </section>
+
+      <!-- TAB 3: LEDGER (السجل العام) -->
+      <section class="tab-panel" id="tab-ledger">
+        <div class="filters-bar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="ابحث بالاسم، رقم الواتساب، رقم السند أو التصنيف..." />
+          </div>
+
+          <div class="chips-row" id="typeFilterRow">
+            <button class="chip active" data-filter-type="all">كل الحركات</button>
+            <button class="chip" data-filter-type="in">داخل فقط</button>
+            <button class="chip" data-filter-type="out">خارج فقط</button>
+            <button class="chip" data-filter-type="salary">الرواتب فقط</button>
+          </div>
+
+          <div class="chips-row" id="currencyFilterRow">
+            <button class="chip active" data-filter-currency="all">العملتين</button>
+            <button class="chip" data-filter-currency="USD">دولار ($)</button>
+            <button class="chip" data-filter-currency="IQD">دينار عراقي (د.ع)</button>
+          </div>
+
+          <div class="date-filter-row">
+            <div class="field" style="margin:0;">
+              <label for="filterFrom">من تاريخ</label>
+              <input type="date" id="filterFrom" class="input" style="padding:8px 10px; font-size:0.84rem;" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="filterTo">إلى تاريخ</label>
+              <input type="date" id="filterTo" class="input" style="padding:8px 10px; font-size:0.84rem;" />
+            </div>
+            <button class="btn btn-outline btn-sm" id="btnResetFilters" style="height:40px;">مسح</button>
+          </div>
+        </div>
+
+        <div class="summary-strip" id="ledgerSummary">
+          <div class="mini-summary">
+            <span>صافي الدولار (النتائج)</span>
+            <strong class="tabular" id="filteredUsdNet">$0.00</strong>
+          </div>
+          <div class="mini-summary">
+            <span>صافي العراقي (النتائج)</span>
+            <strong class="tabular" id="filteredIqdNet">0 د.ع</strong>
+          </div>
+        </div>
+
+        <div class="tx-list" id="fullTxList"></div>
+      </section>
+
+      <!-- TAB 4: LETTERHEAD & REPORTS (المناشيت والتقارير) -->
+      <section class="tab-panel" id="tab-letterhead">
+        <div class="card no-print">
+          <div class="section-header" style="margin-bottom:10px;">
+            <h3 class="section-title">إعداد مناشيت كشف الحساب والطباعة</h3>
+          </div>
+          <div class="letterhead-controls">
+            <div class="field" style="margin:0;">
+              <label for="lhTitle">عنوان المناشيت</label>
+              <input type="text" id="lhTitle" class="input" value="أحمد الساعاتي لتوزيع الرواتب" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="lhCurrency">العملة في الكشف</label>
+              <select id="lhCurrency" class="select">
+                <option value="all">الدولار والدينار العراقي معاً</option>
+                <option value="USD">دولار أمريكي ($) فقط</option>
+                <option value="IQD">دينار عراقي (د.ع) فقط</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="lhRecipient">موجه إلى / ملاحظة رسمية</label>
+              <input type="text" id="lhRecipient" class="input" placeholder="مثال: كشف توزيع رواتب شهر كانون الأول" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="lhType">نطاق الكشف</label>
+              <select id="lhType" class="select">
+                <option value="all">الكل (خزنة + داخل + خارج + رواتب مسلّمة)</option>
+                <option value="in">الداخل فقط</option>
+                <option value="out">الخارج العام فقط</option>
+                <option value="salary">تسليم الرواتب المسلّمة فقط</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-grid" style="margin-top:12px;">
+            <button class="btn btn-primary" id="btnPrintLetterhead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>طباعة / حفظ PDF</span>
+            </button>
+            <button class="btn btn-gold" id="btnExportCsv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تصدير Excel (CSV)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Paper Letterhead -->
+        <article class="paper-sheet" id="printableSheet">
+          <div class="paper-head">
+            <div class="paper-brand">
+              <img src="icons/icon-192.png" alt="شعار أحمد الساعاتي" />
+              <div>
+                <h2 id="sheetHeading">أحمد الساعاتي</h2>
+                <p id="sheetSubheading">أحمد الساعاتي لتوزيع الرواتب</p>
+              </div>
+            </div>
+            <div class="paper-meta">
+              <div>تاريخ الإصدار: <span class="tabular" id="sheetDate">--</span></div>
+              <div>وقت الإصدار: <span class="tabular" id="sheetTime">--</span></div>
+              <div>عدد السجلات: <span class="tabular" id="sheetCount">0</span></div>
+            </div>
+          </div>
+
+          <div id="sheetNoteRow" style="background:#f6f9f7; border-right:3px solid #c9962e; padding:8px 12px; border-radius:8px; margin-bottom:14px; font-size:0.84rem; font-weight:700; display:none;"></div>
+
+          <div class="paper-summary-grid" id="sheetSummaryGrid"></div>
+
+          <div class="paper-table-wrap">
+            <table class="paper-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>السند</th>
+                  <th>النوع</th>
+                  <th>التفاصيل / المستلم</th>
+                  <th>واتساب</th>
+                  <th>المبلغ</th>
+                  <th>العملة</th>
+                  <th>التاريخ والوقت</th>
+                </tr>
+              </thead>
+              <tbody id="sheetTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="paper-footer">
+            <div class="sig-box">
+              <div class="sig-line"></div>
+              <strong>توقيع المستلم</strong>
+            </div>
+            <div style="text-align:center; font-size:0.75rem; color:#526860;">
+              <div><strong>أحمد الساعاتي لتوزيع الرواتب</strong></div>
+              <div>سند إلكتروني رسمي</div>
+            </div>
+            <div class="sig-box">
+              <div class="sig-line"></div>
+              <strong>الختم والتوقيع</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 5: SETTINGS (الإعدادات) -->
+      <section class="tab-panel" id="tab-settings">
+        <!-- Google Drive Backup & Restore Card -->
+        <div class="drive-card">
+          <div class="section-header" style="margin-bottom:8px;">
+            <h3 class="section-title">
+              <svg style="width:21px;height:21px;color:var(--primary)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span>النسخ الاحتياطي عبر كوكل درايف</span>
+            </h3>
+            <span class="drive-status-badge" id="driveStatusBadge">غير متصل</span>
+          </div>
+
+          <p style="font-size:0.83rem; color:var(--text-muted); margin:0 0 12px;">
+            ارفع نسخة احتياطية من رصيد الخزنة وجميع حركات الداخل والخارج والرواتب إلى حسابك في Google Drive واستعدها في أي وقت.
+          </p>
+
+          <div class="field">
+            <label for="googleClientId">معرف عميل Google OAuth Client ID</label>
+            <input type="text" id="googleClientId" class="input" dir="ltr" placeholder="xxxxxxxxxxxx-xxxxxxxx.apps.googleusercontent.com" />
+          </div>
+
+          <div class="btn-grid" style="margin-bottom:10px;">
+            <button class="btn btn-primary" id="btnDriveConnect">ربط كوكل درايف</button>
+            <button class="btn btn-outline" id="btnDriveDisconnect" style="display:none;">فصل الحساب</button>
+            <button class="btn btn-gold" id="btnDriveUpload" disabled>رفع نسخة الآن</button>
+          </div>
+          <button class="btn btn-outline btn-block" id="btnDriveList" disabled>عرض واستعادة النسخ من كوكل درايف</button>
+
+          <div id="driveUserInfo" style="margin-top:8px; font-size:0.8rem; color:var(--in-color); font-weight:700; display:none;"></div>
+          <div id="driveLastBackup" style="margin-top:6px; font-size:0.78rem; color:var(--text-muted);"></div>
+          <div id="driveBackupsContainer" style="margin-top:12px;"></div>
+
+          <div class="info-note">
+            <strong>ملاحظة:</strong> للاتصال المباشر بـ Google Drive ضع <code>Client ID</code> الخاص بك من Google Cloud Console. كما يمكنك أدناه استخدام النسخ الاحتياطي المحلي الفوري بدون أي إعداد.
+          </div>
+        </div>
+
+        <!-- Local Offline Backup Card -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:8px;">
+            <h3 class="section-title">النسخ الاحتياطي المحلي (ملف JSON)</h3>
+          </div>
+          <div class="btn-grid">
+            <button class="btn btn-outline" id="btnExportJson">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>حفظ نسخة على الجهاز</span>
+            </button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>استعادة من ملف</span>
+              <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <!-- App Preferences -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:4px;">
+            <h3 class="section-title">تخصيص التطبيق</h3>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>الوضع الليلي الداكن</strong>
+              <span>مظهر مريح للعين في الإضاءة المنخفضة</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleDarkTheme" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>قفل التطبيق برمز سري (PIN)</strong>
+              <span>حماية بياناتك المالية برمز من 4 أرقام</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="togglePinLock" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>إشعار الملخص اليومي (نهاية اليوم)</strong>
+              <span id="dailyNotifStatusText">يعرض ملخص الداخل والخارج والرواتب الساعة 8:00 م</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleDailySummary" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="field-row-2" style="margin-top:10px; align-items:end;">
+            <div class="field" style="margin:0;">
+              <label for="dailySummaryTime">وقت الإشعار اليومي</label>
+              <input type="time" id="dailySummaryTime" class="input tabular" value="20:00" />
+            </div>
+            <button class="btn btn-outline btn-sm" id="btnEnableNotif" style="height:44px;">تفعيل إشعارات الجهاز</button>
+          </div>
+          <button class="btn btn-primary btn-sm btn-block" id="btnPreviewDailySummary" style="margin-top:9px;">
+            معاينة وإرسال ملخص اليوم الآن
+          </button>
+          <div class="info-note" style="margin-top:8px;">
+            <strong>ملاحظة:</strong> في نسخة الويب يعمل الإشعار التلقائي يومياً الساعة 8:00 م عند فتح التطبيق أو عمله في الخلفية (وإذا فُتح بعد 8:00 م يظهر الملخص مباشرة). في نسخة Flutter الأصلية للأندرويد والآيفون يعمل كمنبّه نظام حتى عند إغلاق التطبيق.
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="settingLetterhead">نص المناشيت الرئيسي</label>
+            <input type="text" id="settingLetterhead" class="input" value="أحمد الساعاتي لتوزيع الرواتب" />
+          </div>
+
+          <div class="btn-grid" style="margin-top:8px;">
+            <button class="btn btn-outline btn-sm" id="btnSeedDemo">إضافة بيانات تجريبية</button>
+            <button class="btn btn-danger btn-sm" id="btnClearAllData">مسح كل البيانات</button>
+          </div>
+        </div>
+
+        <!-- Required Copyright Notice Card -->
+        <div class="copyright-card">
+          <img src="icons/icon-192.png" alt="شعار أحمد الساعاتي" />
+          <h3>أحمد الساعاتي</h3>
+          <p class="sub">أحمد الساعاتي لتوزيع الرواتب</p>
+          <div class="copyright-pill">جميع الحقوق محفوظة ل زيد اياد</div>
+          <div class="version-text">الإصدار 2.0.0 • يعمل على آيفون وأندرويد والويب</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Quick Add Button -->
+    <button class="floating-fab no-print" id="btnFabAdd" title="إضافة حركة داخل / خارج" aria-label="إضافة حركة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+
+    <!-- Bottom Navigation Bar (5 Even Tabs) -->
+    <nav class="bottom-nav no-print" aria-label="التنقل الرئيسي">
+      <button class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-item" data-tab="salaries">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>الرواتب</span>
+      </button>
+      <button class="nav-item" data-tab="ledger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>السجل</span>
+      </button>
+      <button class="nav-item" data-tab="letterhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>المناشيت</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Set Vault Balance Modal (تحديد رصيدي بالخزنة) -->
+  <div class="modal-overlay" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3 id="vaultModalTitle">تحديد رصيدي الموجود بالخزنة</h3>
+        <button class="close-btn" data-close-modal="vaultModal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="vaultForm">
+        <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 14px;">
+          أدخل المبلغ الأساسي الموجود في خزنتك الآن. سيُحسب <strong>رصيدي الكلي في الخزنة</strong> تلقائياً كالتالي:
+          <br />
+          <code>الرصيد الأساسي + إجمالي الداخل - إجمالي الخارج والرواتب المسلّمة</code>
+        </p>
+
+        <div class="field">
+          <label for="vaultUsdInput">رصيد الخزنة الأساسي — دولار أمريكي ($ USD)</label>
+          <input type="number" step="any" min="0" id="vaultUsdInput" class="amount-input tabular" placeholder="0.00" />
+        </div>
+
+        <div class="field">
+          <label for="vaultIqdInput">رصيد الخزنة الأساسي — دينار عراقي (د.ع IQD)</label>
+          <input type="number" step="any" min="0" id="vaultIqdInput" class="amount-input tabular" placeholder="0" />
+        </div>
+
+        <div class="info-note" style="margin-bottom:14px;">
+          <strong>معاينة سريعة للخزنة بعد الحفظ:</strong>
+          <div style="display:flex; justify-content:space-between; margin-top:4px;">
+            <span>الدولار الحالي المتوقع:</span>
+            <strong class="tabular" id="vaultPreviewUsd">$0.00</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>العراقي الحالي المتوقع:</span>
+            <strong class="tabular" id="vaultPreviewIqd">0 د.ع</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">حفظ رصيدي بالخزنة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Transaction Modal (داخل / خارج + رقم واتساب) -->
+  <div class="modal-overlay" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3 id="txModalTitle">إضافة حركة جديدة</h3>
+        <button class="close-btn" data-close-modal="txModal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="txForm">
+        <input type="hidden" id="txId" />
+        <div class="segmented">
+          <button type="button" class="seg-btn active-in" id="segTypeIn">↑ داخل (إيراد)</button>
+          <button type="button" class="seg-btn" id="segTypeOut">↓ خارج (صرف)</button>
+        </div>
+
+        <div class="segmented">
+          <button type="button" class="seg-btn active-usd" id="segCurUsd">دولار أمريكي ($)</button>
+          <button type="button" class="seg-btn" id="segCurIqd">دينار عراقي (د.ع)</button>
+        </div>
+
+        <div class="field" style="margin-bottom:4px;">
+          <label for="txAmount">المبلغ</label>
+          <input type="number" step="any" min="0.01" id="txAmount" class="amount-input tabular" placeholder="0" required />
+        </div>
+        <div class="quick-amounts" id="quickAmountsRow"></div>
+
+        <div class="field">
+          <label for="txTitle">البيان / اسم الشخص أو الجهة</label>
+          <input type="text" id="txTitle" class="input" placeholder="مثال: إيداع خزينة / صرف سلفة / دفعة حساب" required />
+        </div>
+
+        <div class="field">
+          <label for="txWhatsapp">رقم الواتساب (لإرسال الوصل مباشرة)</label>
+          <input type="tel" id="txWhatsapp" class="input" dir="ltr" placeholder="0770xxxxxxx أو +964770xxxxxxx" />
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="txCategory">التصنيف</label>
+            <select id="txCategory" class="select">
+              <option value="إيداع خزينة">إيداع خزينة</option>
+              <option value="سلفة">سلفة</option>
+              <option value="عمولة">عمولة</option>
+              <option value="مصروفات تشغيلية">مصروفات تشغيلية</option>
+              <option value="تحويل مالي">تحويل مالي</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="txRef">رقم السند (تلقائي)</label>
+            <input type="text" id="txRef" class="input tabular" placeholder="AS-2026-0001" />
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="txDate">التاريخ</label>
+            <input type="date" id="txDate" class="input" required />
+          </div>
+          <div class="field">
+            <label for="txTime">الوقت</label>
+            <input type="time" id="txTime" class="input" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="txNote">ملاحظات إضافية (اختياري)</label>
+          <textarea id="txNote" rows="2" class="textarea" placeholder="أي تفاصيل إضافية للحركة..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btnSaveTx">حفظ الحركة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dedicated Salary Delivery Modal (تسليم راتب مستقل - رقم فقط) -->
+  <div class="modal-overlay" id="salaryModal" role="dialog" aria-modal="true" aria-labelledby="salaryModalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3 id="salaryModalTitle">تسليم راتب (مبلغ فقط)</h3>
+        <button class="close-btn" data-close-modal="salaryModal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="salaryForm">
+        <input type="hidden" id="salId" />
+
+        <div class="segmented">
+          <button type="button" class="seg-btn active-usd" id="segSalUsd">دولار أمريكي ($)</button>
+          <button type="button" class="seg-btn" id="segSalIqd">دينار عراقي (د.ع)</button>
+        </div>
+
+        <div class="field" style="margin-bottom:4px;">
+          <label for="salAmount">مبلغ الراتب المسلّم</label>
+          <input type="number" step="any" min="0.01" id="salAmount" class="amount-input tabular" placeholder="0" required />
+        </div>
+        <div class="quick-amounts" id="salQuickAmountsRow"></div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="salMonth">شهر الراتب</label>
+            <input type="month" id="salMonth" class="input" required />
+          </div>
+          <div class="field">
+            <label for="salStatus">حالة التسليم</label>
+            <select id="salStatus" class="select">
+              <option value="delivered">تم التسليم (يُخصم من الخزنة)</option>
+              <option value="pending">قيد الانتظار (لا يُخصم بعد)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="salDate">تاريخ التسليم</label>
+            <input type="date" id="salDate" class="input" required />
+          </div>
+          <div class="field">
+            <label for="salTime">وقت التسليم</label>
+            <input type="time" id="salTime" class="input" required />
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="salRef">رقم سند الراتب</label>
+            <input type="text" id="salRef" class="input tabular" placeholder="SAL-2026-0001" />
+          </div>
+          <div class="field">
+            <label for="salNote">ملاحظة (اختياري)</label>
+            <input type="text" id="salNote" class="input" placeholder="اختياري..." />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block" id="btnSaveSalary">حفظ تسليم الراتب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Transaction Detail / Receipt Modal -->
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3>تفاصيل السند المالي</h3>
+        <button class="close-btn" data-close-modal="detailModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="detailContent"></div>
+      <button class="btn btn-whatsapp btn-block" id="btnSendDetailWhatsapp" style="margin-bottom:9px; display:none;">
+        <span>إرسال الوصل عبر واتساب</span>
+      </button>
+      <div class="btn-grid">
+        <button class="btn btn-primary" id="btnEditDetail">تعديل</button>
+        <button class="btn btn-danger" id="btnDeleteDetail">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Lock Screen -->
+  <div class="pin-overlay" id="pinOverlay">
+    <img src="icons/icon-192.png" alt="شعار" style="width:72px;height:72px;border-radius:20px;border:2px solid #f7d584;margin-bottom:12px;" />
+    <h2 style="margin:0; font-size:1.3rem;">أحمد الساعاتي</h2>
+    <p id="pinMessage" style="margin:6px 0 0; color:#f7d584; font-size:0.9rem;">أدخل رمز الدخول المكوّن من 4 أرقام</p>
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad" id="pinPad">
+      <button class="pin-key" data-pin="1">1</button>
+      <button class="pin-key" data-pin="2">2</button>
+      <button class="pin-key" data-pin="3">3</button>
+      <button class="pin-key" data-pin="4">4</button>
+      <button class="pin-key" data-pin="5">5</button>
+      <button class="pin-key" data-pin="6">6</button>
+      <button class="pin-key" data-pin="7">7</button>
+      <button class="pin-key" data-pin="8">8</button>
+      <button class="pin-key" data-pin="9">9</button>
+      <button class="pin-key" data-pin="clear" style="font-size:0.95rem;">مسح</button>
+      <button class="pin-key" data-pin="0">0</button>
+      <button class="pin-key" data-pin="back">⌫</button>
+    </div>
+  </div>
+
+  <!-- Daily 8 PM Summary Modal (ملخص نهاية اليوم) -->
+  <div class="modal-overlay" id="dailySummaryModal" role="dialog" aria-modal="true" aria-labelledby="dailySummaryTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div>
+          <h3 id="dailySummaryTitle">ملخص نهاية اليوم</h3>
+          <div style="font-size:0.78rem; color:var(--gold); font-weight:700;" id="dailySummarySubtitle">أحمد الساعاتي لتوزيع الرواتب</div>
+        </div>
+        <button class="close-btn" data-close-modal="dailySummaryModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="dailySummaryBody"></div>
+      <div class="btn-grid" style="margin-top:12px;">
+        <button class="btn btn-whatsapp" id="btnShareDailyWhatsapp">مشاركة عبر واتساب</button>
+        <button class="btn btn-primary" data-close-modal="dailySummaryModal">تم الاطلاع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="drive.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
